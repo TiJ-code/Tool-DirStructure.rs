@@ -79,6 +79,8 @@ fn main() {
     let xml = fs::read_to_string("template.xml")
         .expect("Failed to read template.xml");
 
+    schema::validate(&xml).expect("Template validation failed");
+
     let structure: Structure = quick_xml::de::from_str(&xml)
         .expect("Failed to parse template.xml");
 
