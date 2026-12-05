@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<structure-schema>
+    <root name="structure" required="true">
+        <attribute name="version" required="true" value="1"/>
+        <child name="dirs" min="1" max="1"/>
+    </root>
+
+    <element name="dirs" min="1" max="1">
+        <attribute name="name" required="true"/>
+        <child name="dir" min="0" max="unlimited"/>
+    </element>
+
+    <element name="dir" min="0" max="unlimited">
+        <attribute name="name" required="true"/>
+    </element>
+</structure-schema>
