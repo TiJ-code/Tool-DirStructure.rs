@@ -1,9 +1,14 @@
-use std::{fs, io};
-
+use std::{env, fs, io};
+use std::io::Write;
+use std::path::{Path, PathBuf};
 use serde::Deserialize;
+
+const TEMPLATE: &str = "template.xml";
 
 #[derive(Debug, Deserialize)]
 struct Structure {
+    #[serde(rename="@version")]
+    version: u32,
     dirs: Dirs,
 }
 
@@ -21,70 +26,91 @@ struct Directory {
     name: String,
 }
 
-fn read_input() -> String {
-    let mut input = String::new();
+fn read_input(prompt: &str) -> Result<String, Box<dyn std::error::Error>> {
+    print!("{prompt}");
+    io::stdout().flush()?;
 
-    io::stdin().read_line(&mut input).expect("Failed to read input");
+    let mut input: String = String::new();
+    io::stdin().read_line(&mut input)?;
 
-    return input.trim().to_string();
+    return Ok(input.trim().to_owned());
 }
 
-fn resolve_path(pattern: &str, root: &str, module: &str) -> String {
-    return pattern
-        .replace("!ROOT", root)
-        .replace("!MODULES", module);
+fn load_structure() -> Result<Structure, Box<dyn std::error::Error>> {
+    let xml: String = fs::read_to_string(TEMPLATE)?;
+    let structure: Structure = quick_xml::de::from_str(&xml)?;
 
+    if structure.version != 1 {
+        return Err(format!("Unsupported config version: {}", structure.version).into());
+    }
+
+    return Ok(structure);
 }
 
-fn create_directories(root: &str, modules: &[String], dirs: &Dirs) {
+fn create_directories(root: &Path, modules: &[String], dirs: &Dirs) -> Result<(), Box<dyn std::error::Error>> {
     for module in modules {
-        let base = resolve_path("!ROOT/!MODULES", root, module);
+        let base: PathBuf = root.join(module);
 
-        fs::create_dir_all(&base).expect("Failed to create directory");
+        fs::create_dir_all(&base)?;
 
-        println!("Created: {base}");
+        println!("Created: {}", base.display());
 
         for directory in &dirs.directories {
-            let path = format!("{base}/{}", directory.name);
+            let path: PathBuf = base.join(&directory.name);
 
-            fs::create_dir_all(&path).expect("Failed to create directory");
+            fs::create_dir_all(&path)?;
 
-            println!("Created: {path}");
+            println!("Created: {}", path.display());
         }
     }
+
+    return Ok(());
 }
 
-fn main() {
-    println!("Root dir:");
-    let root = read_input();
+fn run() -> Result<(), Box<dyn std::error::Error>> {
+    let args: Vec<String> = env::args().skip(1).collect();
+
+    if !args.is_empty() {
+        return Err("Usage: dir-structure".into());
+    }
+
+    println!("Reading XML template...");
+
+    let structure: Structure = load_structure()?;
+
+    println!("Base path: {}", structure.dirs.name);
+
+    let root_str: String = read_input("Root dir: ")?;
+    let root: PathBuf = PathBuf::from(root_str);
 
     println!("\nModules (exit: #END):");
 
-    let mut modules = Vec::new();
+    let mut modules: Vec<String> = Vec::new();
 
     loop {
-        let module = read_input();
+        let module = read_input("> ")?;
 
         if module == "#END" {
             break;
         }
 
-        modules.push(module);
+        if !module.is_empty() {
+            modules.push(module);
+        }
     }
-
-    println!("\nReading XML configuration...");
-
-    let xml = fs::read_to_string("template.xml")
-        .expect("Failed to read template.xml");
-
-    let structure: Structure = quick_xml::de::from_str(&xml)
-        .expect("Failed to parse template.xml");
-
-    println!("Base path: {}", structure.dirs.name);
 
     println!("\nCreating structure...");
 
-    create_directories(&root, &modules, &structure.dirs);
+    create_directories(&root, &modules, &structure.dirs)?;
 
-    println!("Done.");
+    println!("\nDone!");
+
+    return Ok(());
+}
+
+fn main() {
+    if let Err(error) = run() {
+        eprintln!("Error: {error}");
+        std::process::exit(1);
+    }
 }
