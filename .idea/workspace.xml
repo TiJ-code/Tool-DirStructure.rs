@@ -12,12 +12,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c57afe88-077f-40f9-be06-36dcba2aab79" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/Tool-DirStructure_rs.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/.github/workflows/commit.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,6 +37,65 @@
 }</component>
   <component name="MacroExpansionManager">
     <option name="directoryName" value="F4OWNo9D" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="7.554586826190574E-9" />
+      <entry key="MS500" value="0.023764845404646604" />
+      <entry key="S2" value="0.5626373448087528" />
+      <entry key="S5" value="2.5404423528439155" />
+      <entry key="S10" value="7.118916629269875" />
+      <entry key="S30" value="24.390973018152028" />
+      <entry key="S60" value="44.35958924436122" />
+      <entry key="M2" value="71.36488723322036" />
+      <entry key="M5" value="105.18511461974909" />
+      <entry key="M10" value="122.33792438766861" />
+      <entry key="M15" value="128.9950832199147" />
+      <entry key="M30" value="136.19812807766942" />
+      <entry key="H1" value="140.0206896099127" />
+      <entry key="H2" value="141.99029139406125" />
+      <entry key="H4" value="142.9900735897888" />
+      <entry key="D1" value="143.83096942471565" />
+      <entry key="W1" value="143.97583533304726" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000028369738" />
+      <entry key="S5" value="1.0003811905907103" />
+      <entry key="S10" value="1.0195372529045077" />
+      <entry key="S30" value="1.3766584266219473" />
+      <entry key="S60" value="2.685394100659813" />
+      <entry key="M2" value="5.782051140922557" />
+      <entry key="M5" value="10.69817738889724" />
+      <entry key="M10" value="13.422274071394654" />
+      <entry key="M15" value="14.507580035052245" />
+      <entry key="M30" value="15.69664506396644" />
+      <entry key="H1" value="16.333335629836597" />
+      <entry key="H2" value="16.662829569474276" />
+      <entry key="H4" value="16.830443527484086" />
+      <entry key="D1" value="16.97160468622438" />
+      <entry key="W1" value="16.995940185213154" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="2.418428058085126E-8" />
+      <entry key="MS500" value="0.043527521997383745" />
+      <entry key="S2" value="0.9272553502226372" />
+      <entry key="S5" value="3.2060380813634453" />
+      <entry key="S10" value="7.949781403704095" />
+      <entry key="S30" value="25.683667256422133" />
+      <entry key="S60" value="46.977278754365884" />
+      <entry key="M2" value="77.08536092234168" />
+      <entry key="M5" value="115.8414612891223" />
+      <entry key="M10" value="135.73454022383004" />
+      <entry key="M15" value="143.48429885982767" />
+      <entry key="M30" value="151.88490141976973" />
+      <entry key="H1" value="156.348904783063" />
+      <entry key="H2" value="158.65051297014094" />
+      <entry key="H4" value="159.81920097144445" />
+      <entry key="D1" value="160.80235304800053" />
+      <entry key="W1" value="160.97174389584254" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0,

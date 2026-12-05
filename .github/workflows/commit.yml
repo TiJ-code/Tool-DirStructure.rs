@@ -1,0 +1,83 @@
+name: commit.yml
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        required: true
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+
+jobs:
+  comit:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: download VersioningTool via GitHub api
+        shell: bash
+        run: |
+          REPO="TiJ-code/ChangelogTool"
+          API="https://api.github.com/repos/$REPO/releases?per_page=100"
+          TAG_PREFIX="versioning-tool/v"
+
+          AUTH_HEADER=()
+          if [ -n "${GITHUB_TOKEN:-}" ]; then
+            AUTH_HEADER=(-H "Authorization: Bearer $GITHUB_TOKEN")
+          fi
+
+          echo "Fetching the latest VersioningTool release"
+
+          JSON=$(curl -sSL "${AUTH_HEADER[@]}" "$API")
+
+          RELEASE=$(echo "$JSON" | jq -c --arg prefix "$TAG_PREFIX" \
+            '[.[] | select(.tag_name | startswith($prefix))] | sort_by(.published_at) | last')
+
+          ID=""
+
+          if [ -n "$RELEASE" ] && [ "$RELEASE" != "null" ]; then
+            ID=$(echo "$RELEASE" | jq -r \
+              '.assets[] | select(.name=="VersioningTool") | .id')
+          fi
+
+          if [ -z "$ID" ] || [ "$ID" = "null" ]; then
+            echo "No VersioningTool release found" >&2
+            exit 1
+          fi
+          
+          mkdir -p "$RUNNER_TEMP/toolbox-binaries"
+
+          curl -sSL "${AUTH_HEADER[@]}" \
+            -H "Accept: application/octet-stream" \
+            "https://api.github.com/repos/$REPO/releases/assets/$ID" \
+            -o "$RUNNER_TEMP/toolbox-binaries/VersioningTool"
+
+          chmod +x "$RUNNER_TEMP/toolbox-binaries/VersioningTool"
+
+      - name: bump
+        run: |
+          "$RUNNER_TEMP/toolbox-binaries/VersioningTool" \
+            versioning_config.xml \
+            --bump ${{ inputs.bump }}
+
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          
+          git add .
+          
+          git commit -m "[ACTION] prepare next development iteration"
+          
+          git push origin "${{ github.ref_name }}"
