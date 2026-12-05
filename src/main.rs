@@ -36,13 +36,21 @@ fn resolve_path(pattern: &str, root: &str, module: &str) -> String {
 
 }
 
-fn create_directories(root: &str, modules: &[String]) {
+fn create_directories(root: &str, modules: &[String], dirs: &Dirs) {
     for module in modules {
         let base = resolve_path("!ROOT/!MODULES", root, module);
 
         fs::create_dir_all(&base).expect("Failed to create directory");
 
         println!("Created: {base}");
+
+        for directory in &dirs.directories {
+            let path = format!("{base}/{}", directory.name);
+
+            fs::create_dir_all(&path).expect("Failed to create directory");
+
+            println!("Created: {path}");
+        }
     }
 }
 
@@ -76,7 +84,7 @@ fn main() {
 
     println!("\nCreating structure...");
 
-    create_directories(&root, &modules);
+    create_directories(&root, &modules, &structure.dirs);
 
     println!("Done.");
 }
