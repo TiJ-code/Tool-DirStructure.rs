@@ -4,7 +4,7 @@ A small command-line tool written in Rust for generating directory structures fr
 
 The program asks for a root directory and list of modules. It then reads the directory structure defined in `template.xml` and creates the corresponding directories for every module.
 
-The project is a Rust rewrite of my earlier C implementation using libxml2. You can find that here [[TiJ-code/c_dir_structure](https://github.com/TiJ-code/c_dir_structure)].
+The project is a Rust rewrite of my earlier C implementation using libxml2. You can find that here [[TiJ-code/Tool-DirStructure.c](https://github.com/TiJ-code/Tool-DirStructure.c)].
 
 # Goal
 
