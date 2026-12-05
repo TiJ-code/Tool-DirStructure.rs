@@ -1,5 +1,26 @@
 use std::{fs, io};
 
+use serde::Deserialize;
+
+#[derive(Debug, Deserialize)]
+struct Structure {
+    dirs: Dirs,
+}
+
+#[derive(Debug, Deserialize)]
+struct Dirs {
+    #[serde(rename="@name")]
+    name: String,
+    #[serde(rename="dir")]
+    directories: Vec<Directory>,
+}
+
+#[derive(Debug, Deserialize)]
+struct Directory {
+    #[serde(rename="@name")]
+    name: String,
+}
+
 fn read_input() -> String {
     let mut input = String::new();
 
@@ -42,6 +63,16 @@ fn main() {
 
         modules.push(module);
     }
+
+    println!("\nReading XML configuration...");
+
+    let xml = fs::read_to_string("template.xml")
+        .expect("Failed to read template.xml");
+
+    let structure: Structure = quick_xml::de::from_str(&xml)
+        .expect("Failed to parse template.xml");
+
+    println!("Base path: {}", structure.dirs.name);
 
     println!("\nCreating structure...");
 
