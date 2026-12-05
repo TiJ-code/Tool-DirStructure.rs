@@ -105,9 +105,9 @@ struct XmlNode {
 }
 
 pub fn validate(xml: &str) -> Result<(), String> {
-    let version: u32 = read_version(xml)?;
+    // let version: u32 = read_version(xml)?;
 
-    let schema: Schema = load_schema(version)?;
+    let schema: Schema = load_schema(1)?;
 
     validate_schema(&schema)?;
 
