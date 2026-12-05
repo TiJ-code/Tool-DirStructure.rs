@@ -11,7 +11,11 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c57afe88-077f-40f9-be06-36dcba2aab79" name="Changes" comment="">
+    <list default="true" id="15f9b94e-97bc-45d7-9c9d-ef6568cbc57d" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/Tool-DirStructure_rs.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -36,102 +40,50 @@
   }
 }</component>
   <component name="MacroExpansionManager">
-    <option name="directoryName" value="F4OWNo9D" />
-  </component>
-  <component name="NextEditCompletionFeaturesState">
-    <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000583677152137" />
-      <entry key="S2" value="1.13387688664473" />
-      <entry key="S5" value="1.674974067503185" />
-      <entry key="S10" value="2.4202328455786812" />
-      <entry key="S30" value="12.150779852458442" />
-      <entry key="S60" value="37.12201897655022" />
-      <entry key="M2" value="89.84830030213759" />
-      <entry key="M5" value="211.12770855510635" />
-      <entry key="M10" value="332.64577545445644" />
-      <entry key="M15" value="432.7561234584965" />
-      <entry key="M30" value="669.6107359830132" />
-      <entry key="H1" value="924.4027380402005" />
-      <entry key="H2" value="1120.9117221024917" />
-      <entry key="H4" value="1244.40630904079" />
-      <entry key="D1" value="1363.2749834448864" />
-      <entry key="W1" value="1385.2828850048284" />
-    </decayedCancelled>
-    <decayedSelected>
-      <entry key="MS100" value="5.2055974470147597E-166" />
-      <entry key="MS500" value="8.775951992464268E-34" />
-      <entry key="S2" value="5.594767139919605E-9" />
-      <entry key="S5" value="6.987236315957719E-4" />
-      <entry key="S10" value="0.04867575607159424" />
-      <entry key="S30" value="1.1117194273555917" />
-      <entry key="S60" value="2.9107779501262243" />
-      <entry key="M2" value="5.459500250836188" />
-      <entry key="M5" value="9.354730145542423" />
-      <entry key="M10" value="13.92491436596267" />
-      <entry key="M15" value="19.561249547205293" />
-      <entry key="M30" value="36.15098240478862" />
-      <entry key="H1" value="55.93750229253404" />
-      <entry key="H2" value="71.81824967800367" />
-      <entry key="H4" value="81.97526374720829" />
-      <entry key="D1" value="91.85142341650452" />
-      <entry key="W1" value="93.68931226781567" />
-    </decayedSelected>
-    <decayedShown>
-      <entry key="MS100" value="4.077577731583835E-4" />
-      <entry key="MS500" value="0.20998774050995705" />
-      <entry key="S2" value="0.8010581308047899" />
-      <entry key="S5" value="1.5055890070396503" />
-      <entry key="S10" value="2.3619706953823214" />
-      <entry key="S30" value="13.15080013543812" />
-      <entry key="S60" value="39.91032147466512" />
-      <entry key="M2" value="95.20391605560427" />
-      <entry key="M5" value="220.41961153227112" />
-      <entry key="M10" value="346.52888720162787" />
-      <entry key="M15" value="452.2813958854952" />
-      <entry key="M30" value="705.7320189491106" />
-      <entry key="H1" value="980.3184840536665" />
-      <entry key="H2" value="1192.7163374052918" />
-      <entry key="H4" value="1326.3738766446866" />
-      <entry key="D1" value="1455.1249819744273" />
-      <entry key="W1" value="1478.9719899404965" />
-    </decayedShown>
+    <option name="directoryName" value="5Ffru4rv" />
   </component>
   <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 0,
-  &quot;fromUser&quot;: false
+  &quot;associatedIndex&quot;: 0
 }</component>
-  <component name="ProjectId" id="3N3I5FYRdcjuQv6EturZvanz7J1" />
+  <component name="ProjectId" id="3N3bQiMggRqnSxFiibFPS8Yeu0P" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
-    &quot;Cargo.Run.executor&quot;: &quot;Run&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.rust.reset.selective.auto.import&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/tij/Development/RegistermaschineProjects&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;org.rust.cargo.project.model.PROJECT_DISCOVERY&quot;: &quot;true&quot;,
-    &quot;org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon&quot;: &quot;&quot;,
-    &quot;org.rust.first.attach.projects&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.github.weisj.darkmode.DarkModeConfigurable&quot;
+    &quot;org.rust.first.attach.projects&quot;: &quot;true&quot;
   }
 }</component>
-  <component name="RunManager">
-    <configuration name="Run" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
+  <component name="RunManager" selected="Cargo.Run dir-structure">
+    <configuration name="Run dir-structure" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
+      <option name="buildProfileId" value="dev" />
       <option name="command" value="run --package dir-structure --bin dir-structure" />
+      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
+      <envs />
+      <option name="emulateTerminal" value="true" />
+      <option name="channel" value="DEFAULT" />
+      <option name="requiredFeatures" value="true" />
+      <option name="allFeatures" value="false" />
+      <option name="withSudo" value="false" />
+      <option name="buildTarget" value="REMOTE" />
+      <option name="backtrace" value="SHORT" />
+      <option name="isRedirectInput" value="false" />
+      <option name="redirectInputPath" value="" />
+      <method v="2">
+        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Test dir-structure" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
+      <option name="command" value="test --workspace" />
       <option name="workingDirectory" value="file://$PROJECT_DIR$" />
       <envs />
       <option name="emulateTerminal" value="true" />
@@ -153,11 +105,11 @@
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="c57afe88-077f-40f9-be06-36dcba2aab79" name="Changes" comment="" />
-      <created>1796469139071</created>
+      <changelist id="15f9b94e-97bc-45d7-9c9d-ef6568cbc57d" name="Changes" comment="" />
+      <created>1796478683342</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1796469139071</updated>
+      <updated>1796478683342</updated>
     </task>
     <servers />
   </component>

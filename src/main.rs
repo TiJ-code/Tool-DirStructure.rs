@@ -1,4 +1,4 @@
-use std::io;
+use std::{fs, io};
 
 fn read_input() -> String {
     let mut input = String::new();
@@ -6,6 +6,23 @@ fn read_input() -> String {
     io::stdin().read_line(&mut input).expect("Failed to read input");
 
     return input.trim().to_string();
+}
+
+fn resolve_path(pattern: &str, root: &str, module: &str) -> String {
+    return pattern
+        .replace("!ROOT", root)
+        .replace("!MODULES", module);
+
+}
+
+fn create_directories(root: &str, modules: &[String]) {
+    for module in modules {
+        let base = resolve_path("!ROOT/!MODULES", root, module);
+
+        fs::create_dir_all(&base).expect("Failed to create directory");
+
+        println!("Created: {base}");
+    }
 }
 
 fn main() {
@@ -27,10 +44,8 @@ fn main() {
     }
 
     println!("\nCreating structure...");
-    println!("Root: {root}");
-    println!("Modules:");
 
-    for module in &modules {
-        println!("- {module}");
-    }
+    create_directories(&root, &modules);
+
+    println!("Done.");
 }
