@@ -12,8 +12,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="15f9b94e-97bc-45d7-9c9d-ef6568cbc57d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/changelogs/patches/v1_0_0_p01_rust-migration.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/changelogs/patches/patch.template.xml" beforeDir="false" afterPath="$PROJECT_DIR$/changelogs/patches/patch.template" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/release.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/release.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,6 +38,65 @@
   <component name="MacroExpansionManager">
     <option name="directoryName" value="5Ffru4rv" />
   </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000023975627412" />
+      <entry key="MS500" value="1.075154328056136" />
+      <entry key="S2" value="1.5235865708237497" />
+      <entry key="S5" value="1.7719610703619915" />
+      <entry key="S10" value="1.8786131517126208" />
+      <entry key="S30" value="1.9583839335856268" />
+      <entry key="S60" value="2.152605279879534" />
+      <entry key="M2" value="5.355053033953755" />
+      <entry key="M5" value="23.242885071175493" />
+      <entry key="M10" value="41.777294765644285" />
+      <entry key="M15" value="51.102326234332416" />
+      <entry key="M30" value="62.66090875809014" />
+      <entry key="H1" value="69.44372851561691" />
+      <entry key="H2" value="73.11979541274023" />
+      <entry key="H4" value="75.03367363036983" />
+      <entry key="D1" value="76.66857508469525" />
+      <entry key="W1" value="76.95256206219753" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.926590009316453" />
+      <entry key="MS500" value="1.0569592932118022" />
+      <entry key="S2" value="1.5143658831583904" />
+      <entry key="S5" value="1.767233479626802" />
+      <entry key="S10" value="1.8760258540069799" />
+      <entry key="S30" value="1.9574660435357412" />
+      <entry key="S60" value="2.1521155609767573" />
+      <entry key="M2" value="5.354474233666473" />
+      <entry key="M5" value="23.241589639112174" />
+      <entry key="M10" value="41.775985448519265" />
+      <entry key="M15" value="51.10121485527303" />
+      <entry key="M30" value="62.66019937016142" />
+      <entry key="H1" value="69.44332741328103" />
+      <entry key="H2" value="73.11958210251345" />
+      <entry key="H4" value="75.03356362967108" />
+      <entry key="D1" value="76.66855627280079" />
+      <entry key="W1" value="76.95255936288346" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
 }</component>
@@ -58,13 +116,22 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "master",
     "last_opened_file_path": "/home/tij/Development/Tool-DirStructure_rs/changelogs/patches",
+    "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
     "org.rust.first.attach.projects": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/changelogs/patches" />
+    </key>
+  </component>
   <component name="RunManager" selected="Cargo.Run dir-structure">
     <configuration name="Run dir-structure" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
       <option name="buildProfileId" value="dev" />
