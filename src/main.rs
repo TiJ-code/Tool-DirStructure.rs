@@ -36,8 +36,8 @@ fn read_input(prompt: &str) -> Result<String, Box<dyn std::error::Error>> {
     return Ok(input.trim().to_owned());
 }
 
-fn load_structure() -> Result<Structure, Box<dyn std::error::Error>> {
-    let xml: String = fs::read_to_string(TEMPLATE)?;
+fn load_structure(template_path: &Path) -> Result<Structure, Box<dyn std::error::Error>> {
+    let xml: String = fs::read_to_string(template_path)?;
     let structure: Structure = quick_xml::de::from_str(&xml)?;
 
     if structure.version != 1 {
@@ -70,13 +70,21 @@ fn create_directories(root: &Path, modules: &[String], dirs: &Dirs) -> Result<()
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().skip(1).collect();
 
-    if !args.is_empty() {
-        return Err("Usage: dir-structure".into());
-    }
+    let template_path = match args.as_slice() {
+        [] => PathBuf::from(TEMPLATE),
+        [flag, path] if flag == "--template" => {
+            PathBuf::from(path)
+        }
+        _ => {
+            return Err(
+                "Usage: dir-structure\n       dir-structure --template <file.xml>".into()
+            );
+        }
+    };
 
     println!("Reading XML template...");
 
-    let structure: Structure = load_structure()?;
+    let structure: Structure = load_structure(&template_path)?;
 
     println!("Base path: {}", structure.dirs.name);
 
