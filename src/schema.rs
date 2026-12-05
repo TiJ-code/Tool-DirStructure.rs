@@ -60,3 +60,23 @@ struct ChildDefinition {
     #[serde(rename = "@max")]
     max: String,
 }
+
+fn parse_max(value: &str) -> Result<usize, String> {
+    return if value == "unlimited" {
+        Ok(usize::MAX)
+    } else {
+        value.parse::<usize>().map_err(|_| format!("Invalid maximum value: {value}"))
+    }
+}
+
+impl ChildDefinition {
+    fn max(&self) -> Result<usize, String> {
+        return parse_max(&self.max);
+    }
+}
+
+impl ElementDefinition {
+    fn max(&self) -> Result<usize, String> {
+        return parse_max(&self.max);
+    }
+}
