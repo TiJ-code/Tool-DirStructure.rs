@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<patch version="1">
+    <topic name="default">
+        <component ref="cli">
+            <category name="additions">
+                <entry>XML template support: the CLI reads template.xml and deserializes its directory layout using quick-xml and serde.</entry>
+            </category>
+        </component>
+    </topic>
+</patch>
