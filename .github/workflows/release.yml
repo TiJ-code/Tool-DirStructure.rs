@@ -1,0 +1,257 @@
+name: release.yml
+
+on:
+  workflow_dispatch:
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref_name }}
+
+      - name: setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: download VersioningTool via GitHub api
+        shell: bash
+        run: |
+          REPO="TiJ-code/ChangelogTool"
+          API="https://api.github.com/repos/$REPO/releases?per_page=100"
+          TAG_PREFIX="versioning-tool/v"
+
+          AUTH_HEADER=()
+          if [ -n "${GITHUB_TOKEN:-}" ]; then
+            AUTH_HEADER=(-H "Authorization: Bearer $GITHUB_TOKEN")
+          fi
+
+          echo "Fetching the latest VersioningTool release"
+
+          JSON=$(curl -sSL "${AUTH_HEADER[@]}" "$API")
+
+          RELEASE=$(echo "$JSON" | jq -c --arg prefix "$TAG_PREFIX" \
+            '[.[] | select(.tag_name | startswith($prefix))] | sort_by(.published_at) | last')
+
+          ID=""
+
+          if [ -n "$RELEASE" ] && [ "$RELEASE" != "null" ]; then
+            ID=$(echo "$RELEASE" | jq -r \
+              '.assets[] | select(.name=="VersioningTool") | .id')
+          fi
+
+          if [ -z "$ID" ] || [ "$ID" = "null" ]; then
+            echo "No VersioningTool release found" >&2
+            exit 1
+          fi
+          
+          mkdir -p "$RUNNER_TEMP/toolbox-binaries"
+
+          curl -sSL "${AUTH_HEADER[@]}" \
+            -H "Accept: application/octet-stream" \
+            "https://api.github.com/repos/$REPO/releases/assets/$ID" \
+            -o "$RUNNER_TEMP/toolbox-binaries/VersioningTool"
+
+          chmod +x "$RUNNER_TEMP/toolbox-binaries/VersioningTool"
+
+      - name: release version
+        shell: bash
+        run: | 
+          "$RUNNER_TEMP/toolbox-binaries/VersioningTool" versioning_config.xml --release
+
+      - name: download ChangelogTool via GitHub api
+        shell: bash
+        run: |
+          REPO="TiJ-code/ChangelogTool"
+          API="https://api.github.com/repos/$REPO/releases?per_page=100"
+          TAG_PREFIX="changelog-tool/v"
+
+          AUTH_HEADER=()
+          if [ -n "${GITHUB_TOKEN:-}" ]; then
+            AUTH_HEADER=(-H "Authorization: Bearer $GITHUB_TOKEN")
+          fi
+
+          echo "Fetching the latest ChangelogTool release"
+
+          JSON=$(curl -sSL "${AUTH_HEADER[@]}" "$API")
+
+          RELEASE=$(echo "$JSON" | jq -c --arg prefix "$TAG_PREFIX" \
+            '[.[] | select(.tag_name | startswith($prefix))] | sort_by(.published_at) | last')
+
+          ID=""
+
+          if [ -n "$RELEASE" ] && [ "$RELEASE" != "null" ]; then
+            ID=$(echo "$RELEASE" | jq -r \
+              '.assets[] | select(.name=="ChangelogTool") | .id')
+          fi
+
+          if [ -z "$ID" ] || [ "$ID" = "null" ]; then
+            echo "No ChangelogTool release found" >&2
+            exit 1
+          fi
+
+          mkdir -p "$RUNNER_TEMP/toolbox-binaries"
+
+          curl -sSL "${AUTH_HEADER[@]}" \
+            -H "Accept: application/octet-stream" \
+            "https://api.github.com/repos/$REPO/releases/assets/$ID" \
+            -o "$RUNNER_TEMP/toolbox-binaries/ChangelogTool"
+
+          chmod +x "$RUNNER_TEMP/toolbox-binaries/ChangelogTool"
+
+      - name: generate changelog
+        run: |
+          VERSION=$("$RUNNER_TEMP/toolbox-binaries/VersioningTool" --string numeric-version)
+          
+          CL_TOOL="$RUNNER_TEMP/toolbox-binaries/ChangelogTool"
+          
+          "$CL_TOOL" changelog_config.xml --cumulate
+          
+          "$CL_TOOL" changelog_config.xml --markdown --numeric-version=$VERSION
+          
+          "$CL_TOOL" changelog_config.xml --archive --numeric-version=$VERSION
+
+      - name: commit changelog
+        run: |
+          VERSION=$("$RUNNER_TEMP/toolbox-binaries/VersioningTool" --string numeric-version)
+          
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          
+          git add .
+          
+          git commit -m "[ACTION] release $VERSION"
+          
+          git push origin "${{ github.ref_name }}"
+
+      - name: create tag
+        id: version
+        run: |
+          VERSION=$("$RUNNER_TEMP/toolbox-binaries/VersioningTool" --string numeric-version)
+          TAG="releases/v$VERSION"
+          
+          git tag "$TAG"
+          git push origin "$TAG"
+          
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+
+  build:
+    needs: prepare
+
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-musl
+            artifact: dir-structure-linux
+
+          - os: windows-latest
+            target: x86_64-pc-windows-gnu
+            artifact: dir-structure-windows.exe
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: wait 5s
+        shell: bash
+        run: sleep 5
+
+      - name: checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.tag }}
+          fetch-depth: 1
+
+      - name: setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: install Linux dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+
+      - name: build
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: prepare Linux artifact
+        if: matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          mkdir -p artifact
+          
+          cp \
+            "target/${{ matrix.target }}/release/dir-structure" \
+            "artifact/${{ matrix.artifact }}"
+          
+          chmod +x "artifact/${{ matrix.artifact }}"
+
+      - name: prepare Windows artifact
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifact
+          
+          Copy-Item `
+            "target/${{ matrix.target }}/release/dir-structure.exe" `
+            "artifact/${{ matrix.artifact }}"
+
+      - name: upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: artifact/${{ matrix.artifact }}
+
+  release:
+    needs:
+      - prepare
+      - build
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.tag }}
+          fetch-depth: 1
+
+      - name: download Linux binary
+        uses: actions/download-artifact@v4
+        with:
+          name: dir-structure-linux
+          path: release
+
+      - name: download Windows binary
+        uses: actions/download-artifact@v4
+        with:
+          name: dir-structure-windows.exe
+          path: release
+
+      - name: create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ needs.prepare.outputs.tag }}"
+          
+          gh release create "$TAG" \
+            --title "$TAG" \
+            --target "$TAG" \
+            --notes-file changelogs/CHANGELOG.md \
+            release/dir-structure-linux \
+            release/dir-structure-windows.exe
