@@ -63,6 +63,9 @@ fn validate_path(pattern: &str) -> Result<(), String> {
 
 fn load_structure(template_path: &Path) -> Result<Structure, Box<dyn std::error::Error>> {
     let xml: String = fs::read_to_string(template_path)?;
+
+    schema::validate(&xml).expect("Template validation failed");
+
     let structure: Structure = quick_xml::de::from_str(&xml)?;
 
     if structure.version != 1 {
