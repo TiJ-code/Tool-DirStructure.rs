@@ -1,3 +1,5 @@
+mod schema;
+
 use std::{fs, io};
 
 use serde::Deserialize;
