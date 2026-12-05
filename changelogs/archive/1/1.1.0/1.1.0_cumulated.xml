@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Copy this file into a new *.xml file before editing it. -->
-<patch version="1">
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<changelog>
     <topic name="default">
         <component ref="cli">
             <category name="additions">
                 <entry>optional argument `--template &lt;file.xml&gt;` to pass in template files from custom paths</entry>
             </category>
             <category name="refactorings">
+                <entry>the internal CLI to use Rust's Result&lt;&gt; mechanism.</entry>
                 <entry>template loading to use optional argument</entry>
             </category>
         </component>
     </topic>
-</patch>
+</changelog>
