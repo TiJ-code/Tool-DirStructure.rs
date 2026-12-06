@@ -56,7 +56,40 @@ fn create_directories(root: &str, modules: &[String], dirs: &Dirs) {
     }
 }
 
+fn validate_path(pattern: &str) -> Result<(), String> {
+    let root_position = pattern.find("!ROOT");
+    let modules_position = pattern.find("!MODULES");
+
+    let Some(root_position) = root_position else {
+        return Err("Path must contain !ROOT".to_string());
+    };
+
+    let Some(modules_position) = modules_position else {
+        return Err("Path must contain !MODULES".to_string());
+    };
+
+    if root_position > modules_position {
+        return Err("!ROOT must come before !MODULES".to_string());
+    }
+
+    return Ok(());
+}
+
 fn main() {
+    print!("\nReading XML configuration...");
+
+    let xml = fs::read_to_string("template.xml")
+        .expect("Failed to read template.xml");
+
+    schema::validate(&xml).expect("Template validation failed");
+
+    let structure: Structure = quick_xml::de::from_str(&xml)
+        .expect("Failed to parse template.xml");
+
+    validate_path(&structure.dirs.name).expect("Invalid path");
+
+    println!(" Done.");
+
     println!("Root dir:");
     let root = read_input();
 
@@ -73,16 +106,6 @@ fn main() {
 
         modules.push(module);
     }
-
-    println!("\nReading XML configuration...");
-
-    let xml = fs::read_to_string("template.xml")
-        .expect("Failed to read template.xml");
-
-    schema::validate(&xml).expect("Template validation failed");
-
-    let structure: Structure = quick_xml::de::from_str(&xml)
-        .expect("Failed to parse template.xml");
 
     println!("Base path: {}", structure.dirs.name);
 
