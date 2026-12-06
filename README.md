@@ -6,6 +6,28 @@ The program asks for a root directory and list of modules. It then reads the dir
 
 The project is a Rust rewrite of my earlier C implementation using libxml2. You can find that here [[TiJ-code/Tool-DirStructure.c](https://github.com/TiJ-code/Tool-DirStructure.c)].
 
+# Supported Versions
+
+Support is provided for explicitly supported `major.minor.x` release lines. The currently supported versions are listed below:
+
+> [!NOTE]
+> **Supported versions**
+> | Version | Supported |
+> |---------|-----------|
+> | `1.2.x` | x         |
+> | `1.1.x` | x         |
+> | `1.0.x` | x         |
+> 
+> Only release lines explicitly marked as supported receive bug fixes and backports.
+
+# Bug Fixes
+
+Bug fixes are backported to all affected supported versions, including across major and minor version boundaries.
+
+For example, if a bug is introduced in `v1.2.0` and fixed in `v1.2.1`, the same bug fix will also be applied to older affected releases such as `v1.0.0` or `v1.0.1`, resulting in a corresponding `v1.0.2` release.
+
+This means that bug fixes are not limited to the latest release line: all supported versions affected by a bug will receive the fix, regardless of major or minor version differences.
+
 # Goal
 
 The main goal of this project is to learn Rust.
