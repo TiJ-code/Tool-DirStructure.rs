@@ -1,6 +1,6 @@
 [package]
 name = "dir-structure"
-version = "1.0.1-SNAPSHOT"
+version = "1.0.1"
 edition = "2024"
 
 [dependencies]
