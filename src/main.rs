@@ -105,6 +105,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         [flag, path] if flag == "--template" => {
             PathBuf::from(path)
         }
+        [flag] if flag == "--version" => {
+            println!("{}", env!("CARGO_PKG_VERSION"));
+            return Ok(());
+        }
         _ => {
             return Err(
                 "Usage: dir-structure\n       dir-structure --template <file.xml>".into()

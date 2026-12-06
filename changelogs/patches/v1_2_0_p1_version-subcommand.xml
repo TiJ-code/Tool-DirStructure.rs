@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy this file into a new *.xml file before editing it. -->
+<patch version="1">
+    <topic name="default">
+        <component ref="cli">
+            <category name="additions">
+                <entry>optional `--version` argument, to print the current version</entry>
+            </category>
+        </component>
+    </topic>
+</patch>
