@@ -8,8 +8,8 @@ use quick_xml::{
 use quick_xml::events::attributes::Attribute;
 use serde::Deserialize;
 
-const TEMPLATE_SCHEMA_1: &str =
-    include_str!("../resources/template.1.schema");
+const TEMPLATE_SCHEMA_1: &str = include_str!("../resources/template.1.schema");
+const TEMPLATE_SCHEMA_2: &str = include_str!("../resources/template.2.schema");
 
 #[derive(Debug, Deserialize)]
 #[serde(rename = "structure-schema")]
@@ -163,6 +163,7 @@ fn read_version(xml: &str) -> Result<u32, String> {
 fn load_schema(version: u32) -> Result<Schema, String> {
     let xml: &str = match version {
         1 => TEMPLATE_SCHEMA_1,
+        2 => TEMPLATE_SCHEMA_2,
 
         _ => {
             return Err(format!(

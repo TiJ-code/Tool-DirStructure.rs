@@ -68,7 +68,7 @@ fn load_structure(template_path: &Path) -> Result<Structure, Box<dyn std::error:
 
     let structure: Structure = quick_xml::de::from_str(&xml)?;
 
-    if structure.version != 1 {
+    if !matches!(structure.version, 1 | 2) {
         return Err(format!("Unsupported config version: {}", structure.version).into());
     }
 
