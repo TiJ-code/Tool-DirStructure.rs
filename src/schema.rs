@@ -111,9 +111,9 @@ pub fn validate(xml: &str) -> Result<(), String> {
 
     validate_schema(&schema)?;
 
-    let root: XmlNode = parse_xml(xml)?;
+    let mut root: XmlNode = parse_xml(xml)?;
 
-    validate_root(&root, &schema)?;
+    validate_root(&mut root, &schema)?;
 
     return Ok(());
 }
@@ -124,7 +124,8 @@ fn read_version(xml: &str) -> Result<u32, String> {
     loop {
         match (&mut reader).read_event() {
             Ok(Event::Start(element)) => {
-                let version: String = get_attribute(&element, "version")?;
+                let version: String = get_attribute_optional(&element, "version")?
+                    .unwrap_or_else(|| "1".to_string());
 
                 return version
                     .parse::<u32>()
@@ -134,7 +135,8 @@ fn read_version(xml: &str) -> Result<u32, String> {
             }
 
             Ok(Event::Empty(element)) => {
-                let version = get_attribute(&element, "version")?;
+                let version = get_attribute_optional(&element, "version")?
+                    .unwrap_or_else(|| "1".to_string());
 
                 return version
                     .parse::<u32>()
@@ -392,7 +394,7 @@ fn create_node(element: &BytesStart<'_>) -> Result<XmlNode, String> {
     });
 }
 
-fn validate_root(node: &XmlNode, schema: &Schema) -> Result<(), String> {
+fn validate_root(node: &mut XmlNode, schema: &Schema) -> Result<(), String> {
     if node.name != schema.root.name {
         return Err(format!(
             "Expected root element <{}>, found <{}>",
@@ -401,6 +403,7 @@ fn validate_root(node: &XmlNode, schema: &Schema) -> Result<(), String> {
         ));
     }
 
+    apply_attribute_defaults(node, &schema.root.attributes);
     validate_node_attributes(
         node,
         &schema.root.attributes,
@@ -413,7 +416,8 @@ fn validate_root(node: &XmlNode, schema: &Schema) -> Result<(), String> {
     );
 }
 
-fn validate_node(node: &XmlNode, definition: &ElementDefinition, schema: &Schema) -> Result<(), String> {
+fn validate_node(node: &mut XmlNode, definition: &ElementDefinition, schema: &Schema) -> Result<(), String> {
+    apply_attribute_defaults(node, &definition.attributes);
     validate_node_attributes(
         node,
         &definition.attributes,
@@ -424,6 +428,17 @@ fn validate_node(node: &XmlNode, definition: &ElementDefinition, schema: &Schema
         &definition.children,
         schema,
     );
+}
+
+fn apply_attribute_defaults(node: &mut XmlNode, definitions: &[AttributeDefinition]) {
+    for definition in definitions {
+        if !definition.required
+            && let Some(value) = &definition.value
+            && !node.attributes.iter().any(|(name, _)| name == &definition.name)
+        {
+            node.attributes.push((definition.name.clone(), value.clone()));
+        }
+    }
 }
 
 fn validate_node_attributes(node: &XmlNode, definitions: &[AttributeDefinition]) -> Result<(), String> {
@@ -475,8 +490,8 @@ fn validate_node_attributes(node: &XmlNode, definitions: &[AttributeDefinition])
     return Ok(());
 }
 
-fn validate_node_children(node: &XmlNode, definitions: &[ChildDefinition], schema: &Schema) -> Result<(), String> {
-    for child in &node.children {
+fn validate_node_children(node: &mut XmlNode, definitions: &[ChildDefinition], schema: &Schema) -> Result<(), String> {
+    for child in &mut node.children {
         let Some(_definition) = definitions
             .iter()
             .find(|definition| {
@@ -545,7 +560,7 @@ fn validate_node_children(node: &XmlNode, definitions: &[ChildDefinition], schem
     return Ok(());
 }
 
-fn get_attribute(element: &BytesStart<'_>, name: &str) -> Result<String, String> {
+fn get_attribute_optional(element: &BytesStart<'_>, name: &str) -> Result<Option<String>, String> {
     for attribute in element.attributes() {
         let attribute: Attribute = attribute
             .map_err(|error| error.to_string())?;
@@ -559,11 +574,9 @@ fn get_attribute(element: &BytesStart<'_>, name: &str) -> Result<String, String>
             return attribute
                 .normalized_value(XmlVersion::Implicit1_0)
                 .map_err(|error| error.to_string())
-                .map(|value| value.into_owned());
+                .map(|value| Some(value.into_owned()));
         }
     }
 
-    return Err(format!(
-        "Missing attribute '{name}'"
-    ));
+    return Ok(None);
 }

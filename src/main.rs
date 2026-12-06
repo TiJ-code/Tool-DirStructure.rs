@@ -116,8 +116,6 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
 
     let structure: Structure = load_structure(&template_path)?;
 
-    println!("Base path: {}", structure.dirs.name);
-
     let root_str: String = read_input("Root dir: ")?;
     let root: PathBuf = PathBuf::from(root_str);
 
