@@ -16,6 +16,22 @@ struct Structure {
     #[serde(rename = "@version", default = "default_version")]
     version: u32,
     dirs: Dirs,
+    #[serde(default)]
+    options: Option<Options>
+}
+
+#[derive(Debug, Deserialize)]
+struct Options {
+    #[serde(rename = "option", default)]
+    options: Vec<TemplateOption>
+}
+
+#[derive(Debug, Deserialize)]
+struct TemplateOption {
+    #[serde(rename = "@key")]
+    key: String,
+    #[serde(rename = "@value")]
+    value: String
 }
 
 #[derive(Debug, Deserialize)]
@@ -77,9 +93,20 @@ fn load_structure(template_path: &Path) -> Result<Structure, Box<dyn std::error:
     return Ok(structure);
 }
 
-fn create_directories(root: &Path, modules: &[String], dirs: &Dirs) -> Result<(), Box<dyn std::error::Error>> {
-    for module in modules {
-        let base: PathBuf = module_path(root, module, dirs);
+fn create_directories(
+    root: &Path,
+    modules: &[String],
+    dirs: &Dirs,
+    prefix_ordinal: bool
+) -> Result<(), Box<dyn std::error::Error>> {
+    for (index, module) in modules.iter().enumerate() {
+        let module_name: String = if prefix_ordinal {
+            format!("{}{module}", index + 1)
+        } else {
+            module.clone()
+        };
+
+        let base: PathBuf = module_path(root, &module_name, dirs);
 
         fs::create_dir_all(&base)?;
 
@@ -168,7 +195,18 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
 
     println!("\nCreating structure...");
 
-    create_directories(&root, &modules, &structure.dirs)?;
+    let prefix_ordinal: bool = structure
+        .options
+        .as_ref()
+        .and_then(|options| {
+            options.options.iter().find(|option| option.key == "prefix.ordinal")
+        })
+        .is_some_and(|option| match option.value.as_str() {
+            "true" => true,
+            _ => false
+        });
+
+    create_directories(&root, &modules, &structure.dirs, prefix_ordinal)?;
 
     println!("\nDone!");
 
