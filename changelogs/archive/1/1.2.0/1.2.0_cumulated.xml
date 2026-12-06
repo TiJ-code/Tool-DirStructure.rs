@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Copy this file into a new *.xml file before editing it. -->
-<patch version="1">
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<changelog>
     <topic name="default">
         <component ref="cli">
             <category name="additions">
                 <entry>optional `--help`/`-h` argument, to print a usage guide for the program.</entry>
+                <entry>optional `--version` argument, to print the current version</entry>
             </category>
         </component>
     </topic>
-</patch>
+</changelog>

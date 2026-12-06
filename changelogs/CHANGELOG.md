@@ -1,6 +1,5 @@
 ## CLI
-- fixed rejection of invalid template paths where !MODULES appears before !ROOT before interactive input
-- added XML template validation
-- added custom schema format for template files
+- added optional `--help`/`-h` argument, to print a usage guide for the program.
+- added optional `--version` argument, to print the current version
 
 
