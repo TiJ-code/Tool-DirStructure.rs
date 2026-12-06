@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<structure version="1">
+<structure>
   <dirs name="!ROOT/!MODULES">
     <dir name="src"/>
     <dir name="include"/>

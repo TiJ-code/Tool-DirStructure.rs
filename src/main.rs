@@ -5,9 +5,13 @@ use serde::Deserialize;
 
 const TEMPLATE: &str = "template.xml";
 
+fn default_version() -> u32 {
+    1
+}
+
 #[derive(Debug, Deserialize)]
 struct Structure {
-    #[serde(rename="@version")]
+    #[serde(rename = "@version", default = "default_version")]
     version: u32,
     dirs: Dirs,
 }
