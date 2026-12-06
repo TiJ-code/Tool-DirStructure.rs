@@ -40,7 +40,7 @@ fn resolve_path(pattern: &str, root: &str, module: &str) -> String {
 
 fn create_directories(root: &str, modules: &[String], dirs: &Dirs) {
     for module in modules {
-        let base = resolve_path("!ROOT/!MODULES", root, module);
+        let base = resolve_path(&dirs.name, root, module);
 
         fs::create_dir_all(&base).expect("Failed to create directory");
 

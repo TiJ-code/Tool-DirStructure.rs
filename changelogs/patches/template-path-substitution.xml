@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<patch version="1">
+    <topic name="default">
+        <component ref="cli">
+            <category name="fixes">
+                <entry>directory generation using the configured &lt;dirs name&gt; path and substituting !ROOT and !MODULES, preserving text around placeholders.</entry>
+            </category>
+        </component>
+    </topic>
+</patch>
