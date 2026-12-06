@@ -1,11 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Copy this file into a new *.xml file before editing it. -->
-<patch version="1">
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<changelog>
     <topic name="default">
         <component ref="cli">
             <category name="fixes">
                 <entry>rejection of invalid template paths where !MODULES appears before !ROOT before interactive input</entry>
             </category>
+            <category name="additions">
+                <entry>XML template validation</entry>
+                <entry>custom schema format for template files</entry>
+            </category>
         </component>
     </topic>
-</patch>
+</changelog>

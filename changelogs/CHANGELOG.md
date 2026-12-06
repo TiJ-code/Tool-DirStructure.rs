@@ -1,6 +1,6 @@
 ## CLI
-- added optional argument `--template <file.xml>` to pass in template files from custom paths
-- refactored the internal CLI to use Rust's Result<> mechanism.
-- refactored template loading to use optional argument
+- fixed rejection of invalid template paths where !MODULES appears before !ROOT before interactive input
+- added XML template validation
+- added custom schema format for template files
 
 
