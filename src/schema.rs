@@ -63,6 +63,15 @@ struct AttributeDefinition {
 
     #[serde(rename = "@value")]
     value: Option<String>,
+
+    #[serde(rename = "enumerate", default)]
+    enumerated_values: Vec<EnumeratedValue>,
+}
+
+#[derive(Debug, Deserialize)]
+struct EnumeratedValue {
+    #[serde(rename = "@value")]
+    value: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -253,6 +262,34 @@ fn validate_attributes(attributes: &[AttributeDefinition]) -> Result<(), String>
         }
 
         (&mut names).push(attribute.name.clone());
+
+        if attribute.value.is_some() && !attribute.enumerated_values.is_empty() {
+            return Err(format!(
+                "Schema attribute '{}' cannot have both a fixed value and enumerated values",
+                attribute.name
+            ));
+        }
+
+        let mut values: Vec<&str> = Vec::new();
+
+        for enumerated_value in &attribute.enumerated_values {
+            if enumerated_value.value.is_empty() {
+                return Err(format!(
+                    "Schema attribute '{}' has an empty enumerated value",
+                    attribute.name
+                ));
+            }
+
+            if values.contains(&enumerated_value.value.as_str()) {
+                return Err(format!(
+                    "Schema attribute '{}' has duplicate enumerated value '{}'",
+                    attribute.name,
+                    enumerated_value.value
+                ));
+            }
+
+            values.push(&enumerated_value.value);
+        }
     }
 
     return Ok(());
@@ -458,7 +495,27 @@ fn validate_node_attributes(node: &XmlNode, definitions: &[AttributeDefinition])
             ));
         };
 
-        if let Some(expected) = &definition.value {
+        if !definition.enumerated_values.is_empty() {
+            if !definition
+                .enumerated_values
+                .iter()
+                .any(|enumerated_value| enumerated_value.value == *value)
+            {
+                let allowed_values: Vec<&str> = definition
+                    .enumerated_values
+                    .iter()
+                    .map(|enumerated_value| enumerated_value.value.as_str())
+                    .collect();
+
+                return Err(format!(
+                    "Attribute '{}' on <{}> must be one of [{}], found '{}'",
+                    name,
+                    node.name,
+                    allowed_values.join(", "),
+                    value
+                ));
+            }
+        } else if let Some(expected) = &definition.value {
             if value != expected {
                 return Err(format!(
                     "Attribute '{}' on <{}> must have value '{}', found '{}'",
