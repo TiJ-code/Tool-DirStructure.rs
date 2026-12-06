@@ -3,6 +3,8 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use serde::Deserialize;
 
+mod schema;
+
 const TEMPLATE: &str = "template.xml";
 
 fn default_version() -> u32 {
