@@ -230,7 +230,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 .find(|option| option.key == "prefix.ordinal.format")
         })
         .and_then(|option| Option::from(option.value.clone()))
-        .unwrap_or(String::new());
+        .unwrap_or(String::from("!ORD"));
 
     create_directories(&root, &modules, &structure.dirs, prefix_ordinal, prefix_ordinal_start, &prefix_ordinal_format)?;
 
