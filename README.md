@@ -14,6 +14,7 @@ Support is provided for explicitly supported `major.minor.x` release lines. The 
 > **Supported versions**
 > | Version | Supported |
 > |---------|-----------|
+> | `1.3.x` | x         |
 > | `1.2.x` | x         |
 > | `1.1.x` | x         |
 > | `1.0.x` | x         |
