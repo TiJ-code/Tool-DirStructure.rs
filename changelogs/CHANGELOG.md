@@ -1,5 +1,4 @@
 ## CLI
-- added optional `--help`/`-h` argument, to print a usage guide for the program.
-- added optional `--version` argument, to print the current version
+- fixed directory generation using the configured <dirs name> path and substituting !ROOT and !MODULES, preserving text around placeholders.
 
 
