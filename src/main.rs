@@ -79,7 +79,7 @@ fn load_structure(template_path: &Path) -> Result<Structure, Box<dyn std::error:
 
 fn create_directories(root: &Path, modules: &[String], dirs: &Dirs) -> Result<(), Box<dyn std::error::Error>> {
     for module in modules {
-        let base: PathBuf = root.join(module);
+        let base: PathBuf = module_path(root, module, dirs);
 
         fs::create_dir_all(&base)?;
 
@@ -92,9 +92,18 @@ fn create_directories(root: &Path, modules: &[String], dirs: &Dirs) -> Result<()
 
             println!("Created: {}", path.display());
         }
+
     }
 
     return Ok(());
+}
+
+fn module_path(root: &Path, module: &str, dirs: &Dirs) -> PathBuf {
+    PathBuf::from(
+        dirs.name
+            .replace("!ROOT", &root.to_string_lossy())
+            .replace("!MODULES", module),
+    )
 }
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
