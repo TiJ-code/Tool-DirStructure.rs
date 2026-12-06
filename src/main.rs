@@ -109,6 +109,24 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             println!("{}", env!("CARGO_PKG_VERSION"));
             return Ok(());
         }
+        [flag] if flag == "--help" || flag == "-h" => {
+            let executable_path = env::args().nth(0).unwrap();
+            let executable_name = Path::new(&executable_path)
+                .file_name()
+                .unwrap()
+                .to_string_lossy();
+
+            println!("Dir-Structure v{}", env!("CARGO_PKG_VERSION"));
+            println!("Usage: {} [OPTIONS]", executable_name);
+            println!();
+            println!("Generate a directory structure from an XML template.");
+            println!();
+            println!("Options:");
+            println!("  --template <file.xml> Use FILE instead of template.xml");
+            println!("  --version             Print the program version");
+            println!("  -h, --help            Print this help message");
+            return Ok(());
+        }
         _ => {
             return Err(
                 "Usage: dir-structure\n       dir-structure --template <file.xml>".into()
