@@ -40,6 +40,25 @@ fn read_input(prompt: &str) -> Result<String, Box<dyn std::error::Error>> {
     return Ok(input.trim().to_owned());
 }
 
+fn validate_path(pattern: &str) -> Result<(), String> {
+    let root_position = pattern.find("!ROOT");
+    let modules_position = pattern.find("!MODULES");
+
+    let Some(root_position) = root_position else {
+        return Err("Path must contain !ROOT".to_string());
+    };
+
+    let Some(modules_position) = modules_position else {
+        return Err("Path must contain !MODULES".to_string());
+    };
+
+    if root_position > modules_position {
+        return Err("!ROOT must come before !MODULES".to_string());
+    }
+
+    return Ok(());
+}
+
 fn load_structure(template_path: &Path) -> Result<Structure, Box<dyn std::error::Error>> {
     let xml: String = fs::read_to_string(template_path)?;
     let structure: Structure = quick_xml::de::from_str(&xml)?;
@@ -47,6 +66,8 @@ fn load_structure(template_path: &Path) -> Result<Structure, Box<dyn std::error:
     if structure.version != 1 {
         return Err(format!("Unsupported config version: {}", structure.version).into());
     }
+
+    validate_path(&structure.dirs.name).expect("Invalid path");
 
     return Ok(structure);
 }
