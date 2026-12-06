@@ -7,13 +7,14 @@
     </root>
 
     <element name="options" min="0" max="1">
-        <child name="option" min="0" max="1"/>
+        <child name="option" min="0" max="3"/>
     </element>
 
     <element name="option" min="0" max="1">
         <attribute name="key" required="true">
             <enumerate value="prefix.ordinal"/>
             <enumerate value="prefix.ordinal.start"/>
+            <enumerate value="prefix.ordinal.format"/>
         </attribute>
         <attribute name="value" required="true"/>
     </element>

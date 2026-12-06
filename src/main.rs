@@ -97,11 +97,13 @@ fn create_directories(
     root: &Path,
     modules: &[String],
     dirs: &Dirs,
-    prefix_ordinal: bool
+    prefix_ordinal: bool,
+    prefix_ordinal_start: usize,
+    prefix_ordinal_format: &String
 ) -> Result<(), Box<dyn std::error::Error>> {
     for (index, module) in modules.iter().enumerate() {
         let module_name: String = if prefix_ordinal {
-            format!("{}{module}", index + 1)
+            format!("{}{module}", prefix_ordinal_format.replace("!ORD", (prefix_ordinal_start + index).to_string().as_str()))
         } else {
             module.clone()
         };
@@ -206,7 +208,31 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             _ => false
         });
 
-    create_directories(&root, &modules, &structure.dirs, prefix_ordinal)?;
+    let prefix_ordinal_start: usize = structure
+        .options
+        .as_ref()
+        .and_then(|options| {
+            options
+                .options
+                .iter()
+                .find(|option| option.key == "prefix.ordinal.start")
+        })
+        .and_then(|option| option.value.as_str().parse::<usize>().ok())
+        .unwrap_or(0);
+
+    let prefix_ordinal_format: String = structure
+        .options
+        .as_ref()
+        .and_then(|options| {
+            options
+                .options
+                .iter()
+                .find(|option| option.key == "prefix.ordinal.format")
+        })
+        .and_then(|option| Option::from(option.value.clone()))
+        .unwrap_or(String::new());
+
+    create_directories(&root, &modules, &structure.dirs, prefix_ordinal, prefix_ordinal_start, &prefix_ordinal_format)?;
 
     println!("\nDone!");
 

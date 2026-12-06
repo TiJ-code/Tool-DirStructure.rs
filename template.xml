@@ -2,8 +2,10 @@
 <structure version="2">
   <options>
     <option key="prefix.ordinal" value="true"/>
+    <option key="prefix.ordinal.start" value="11"/>
+    <option key="prefix.ordinal.format" value="!ORD_"/>
   </options>
-  <dirs name="!ROOT/!MODULES">
+  <dirs name="!ROOT/ööö_!MODULES">
     <dir name="src"/>
     <dir name="include"/>
     <dir name="tests"/>
