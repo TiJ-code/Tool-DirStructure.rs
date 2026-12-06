@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<patch version="1">
+    <topic name="default">
+        <component ref="cli">
+            <category name="additions">
+                <entry>version 2 XML templates with version-specific schema validation and enumerated allowed values for schema attributes.</entry>
+                <entry>version 2 module ordinal options: enable ordinal prefixes, configure the starting ordinal, and format the prefix with the `!ORD` placeholder.</entry>
+            </category>
+        </component>
+    </topic>
+</patch>

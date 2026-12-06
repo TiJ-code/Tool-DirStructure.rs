@@ -87,6 +87,62 @@ example/
     └── tests/
 ```
 
+---
+
+# Configuration
+
+## Version 1
+
+Version 1 templates support directory declarations:
+
+```xml
+<structure>
+    <dirs name="!ROOT/!MODULES">
+        <dir name="src"/>
+        <dir name="test"/>
+    </dirs>
+</structure>
+```
+or optionally
+```xml
+<structure version="1">
+    ...
+</structure>
+```
+
+## Version 2
+
+Version 2 templates support options inside an `<options>` element:
+
+```xml
+<structure version="2">
+    <options>
+        <option key="prefix.ordinal" value="true"/>
+        <option key="prefix.ordinal.start" value="1"/>
+        <option key="prefix.ordinal.format" value="!ORD_"/>
+    </options>
+    <dirs name="!ROOT/!MODULES">
+        <dir name="src"/>
+        <dir name="tests"/>
+    </dirs>
+</structure>
+```
+
+**Accepted options:**
+
+| Key                     | Value type | Default | Description                                                                                       |
+|-------------------------|------------|--------:|---------------------------------------------------------------------------------------------------|
+| `prefix.ordinal`        | `bool`     | `false` | Enables or disables adding an ordinal prefix to each module directory name.                       |
+| `prefix.ordinal.start`  | `usize`    |     `0` | Ordinal assigned to the first module. Each following module increments it by one.                 |
+| `prefix.ordinal.format` | `String`   |  `!ORD` | Text prepended to the module name. The `!ORD` placeholder is replaced with that module's ordinal. |
+
+With the example above, modules entered as `core`, `network`, and `client`
+create directories named `1_core`, `2_network`, and `3_client`. If
+`prefix.ordinal` is `false`, the ordinal format and start value have no effect.
+Version 1 templates remain unchanged and do not use these options.
+
+---
+
 # Building
 
 Build the project using Cargo:
